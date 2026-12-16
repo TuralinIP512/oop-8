@@ -17,7 +17,7 @@ int main() {
         Professor petrova("Petrova");
         std::cout << Professor::getCount() << "\n";
     }
-    std::cout << Professor::getCount() << "\n";
+    std::cout << Professor::getCount() << "\n\n";
 
     cout << "Студенты" << "\n";
     std::cout << Student::getCount() << "\n";
@@ -26,7 +26,16 @@ int main() {
         PaidStudent bob("Bob", 200000);
         std::cout << Student::getCount() << "\n";
     }
-    std::cout << Student::getCount() << "\n";
+    std::cout << Student::getCount() << "\n\n";
+
+    cout << "Проверка getStatusSummary" << "\n";
+    {
+        BudgetStudent alice("Alice", 3000);
+        PaidStudent bob("Bob", 200000);
+        BudgetStudent ivan("Ivan", 5000);
+        std::cout << Student::getStatusSummary() << "\n";
+    }
+    std::cout << Student::getStatusSummary() << "\n";
 
 
 

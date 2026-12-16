@@ -28,6 +28,7 @@ public:
     Student& operator=(const Student&) = delete;
 
     static int getCount();
+    static std::string getStatusSummary();
 };
 
 #endif
