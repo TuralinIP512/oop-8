@@ -39,68 +39,89 @@ int main() {
 
 
 
-    // // final version
-    // BudgetStudent shirov("Shirov", 1500);
-    // BudgetStudent alehina("Alehina", 1700);
-    // PaidStudent kolmakov("Kolmakov", 2000000);
-    // Professor schpigel("Schpigel");
-    // Professor nilov("Nilov");
+    // final version
+    cout << "--- Before ---" << "\n\n";
+    cout << Professor::getCount() << "\n";
+    cout << Student::getStatusSummary() << "\n";
+    cout << Course::getCount() << "\n\n";
 
-    // cout << shirov.getName() + " " << shirov.getStatus() + " (tuition):" << shirov.getTuition() << "\n";
-    // cout << alehina.getName() + " " << alehina.getStatus() + " (tuition):" << alehina.getTuition() << "\n";
-    // cout << kolmakov.getName() + " " << kolmakov.getStatus() + " (tuition):" << kolmakov.getTuition() << "\n";
+    cout << "--- Inside scope ---" << "\n\n";
+    {
+        BudgetStudent shirov("Shirov", 1500);
+        BudgetStudent alehina("Alehina", 1700);
+        PaidStudent kolmakov("Kolmakov", 2000000);
+        Professor schpigel("Schpigel");
+        Professor nilov("Nilov");
 
-    // Course optics("Optics", &nilov);
-    // optics.addTopic("lenses");
-    // optics.addTopic("geometry of light spreading");
-    // Course sociology("Sociology", &schpigel);
-    // sociology.addTopic("social processes");
-    // sociology.addTopic("inner structure of society");
-    // sociology.addTopic("impact on masses");
-    // Course customerPsychology("Customer psychology", &schpigel);
-    // customerPsychology.addTopic("greetings");
-    // customerPsychology.addTopic("types of selling stratrgies");
+        cout << shirov.getName() + " " << shirov.getStatus() + " (tuition):" << shirov.getTuition() << "\n";
+        cout << alehina.getName() + " " << alehina.getStatus() + " (tuition):" << alehina.getTuition() << "\n";
+        cout << kolmakov.getName() + " " << kolmakov.getStatus() + " (tuition):" << kolmakov.getTuition() << "\n";
 
-    // optics.enrollStudent(&shirov);
-    // optics.enrollStudent(&alehina);
+        Course optics("Optics", &nilov);
+        optics.addTopic("lenses");
+        optics.addTopic("geometry of light spreading");
+        Course sociology("Sociology", &schpigel);
+        sociology.addTopic("social processes");
+        sociology.addTopic("inner structure of society");
+        sociology.addTopic("impact on masses");
+        Course customerPsychology("Customer psychology", &schpigel);
+        customerPsychology.addTopic("greetings");
+        customerPsychology.addTopic("types of selling stratrgies");
 
-    // kolmakov.enroll(&sociology);
-    // shirov.enroll(&sociology);
+        optics.enrollStudent(&shirov);
+        optics.enrollStudent(&alehina);
 
-    // customerPsychology.enrollStudent(&shirov);
-    // customerPsychology.enrollStudent(&alehina);
+        kolmakov.enroll(&sociology);
+        shirov.enroll(&sociology);
 
-    // vector<Student*> all = {&shirov, &alehina, &kolmakov};
-    // for (Student* s : all) {
-    //     cout << "\n" << s->getName() << " (" << s->getStatus() << ") tuition: "
-    //             << s->getTuition() << "\n";
-    //     for (const auto& course : s->getCourse()) {
-    //         cout << "\t" << course->getName() << "(Prof."
-    //                 << course->getProfessor()->getName() << " )" << "\n";
-    //     }
-    // }
-    // cout << "\n";
+        customerPsychology.enrollStudent(&shirov);
+        customerPsychology.enrollStudent(&alehina);
+
+        cout << Professor::getCount() << "\n";
+        cout << Student::getStatusSummary() << "\n";
+        cout << Course::getCount() << "\n\n";
+
+
+        vector<Student*> all = {&shirov, &alehina, &kolmakov};
+        for (Student* s : all) {
+            cout << "\n" << s->getName() << " (" << s->getStatus() << ") tuition: "
+                    << s->getTuition() << "\n";
+            for (const auto& course : s->getCourse()) {
+                cout << "\t" << course->getName() << "(Prof."
+                        << course->getProfessor()->getName() << " )" << "\n";
+            }
+        }
+        cout << "\n";
+        
+        vector<Course*> cor = {&sociology, &optics, &customerPsychology};
+        for (Course* c : cor) {
+            cout << c->getName() << "(Prof. " << c->getProfessor()->getName() << ")" << "\n";
+            cout << "\tTopics:\n";
+            for (const auto& topic : c->getTopics()) {
+                cout << "\t- " << topic << "\n";
+            }
+            cout << "\tStudents: " << c->getStudentCount() << "\n";
+            for (const auto& s : c->getStudents()) {
+                cout << "\t- " << s->getName() << "\n";
+            }
+            cout << "\n";
+        }
+
+        int total = 0;
+        for (Student* s : all) {
+            total += s->getTuition();
+        }
+        cout << "Total tuition: " << total << "\n";
+    }
+
+    cout << "--- After ---" << "\n\n";
+    cout << Professor::getCount() << "\n";
+    cout << Student::getStatusSummary() << "\n";
+    cout << Course::getCount() << "\n\n";
     
-    // vector<Course*> cor = {&sociology, &optics, &customerPsychology};
-    // for (Course* c : cor) {
-    //     cout << c->getName() << "(Prof. " << c->getProfessor()->getName() << ")" << "\n";
-    //     cout << "\tTopics:\n";
-    //     for (const auto& topic : c->getTopics()) {
-    //         cout << "\t- " << topic << "\n";
-    //     }
-    //     cout << "\tStudents:\n";
-    //     for (const auto& s : c->getStudents()) {
-    //         cout << "\t- " << s->getName() << "\n";
-    //     }
-    // }
-
-    // int total = 0;
-    // for (Student* s : all) {
-    //     total += s->getTuition();
-    // }
-    // cout << "Total tuition: " << total << "\n";
-
-    
+    cout << "--- Add one student ---" << "\n\n";
+    BudgetStudent kirov("Kirov", 1800);
+    cout << Student::getStatusSummary() << "\n";
 }
 
 
