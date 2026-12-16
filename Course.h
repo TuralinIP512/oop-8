@@ -14,24 +14,21 @@ private:
     Professor* professor_;
     std::vector<Student*> students_;
 
+    static int count_;
+
 public:
     Course(const std::string& name, Professor* prof);
+    ~Course();
 
     void addTopic(const std::string& topic);
-
     const std::string& getName() const;
-
     const std::vector<std::string>& getTopics() const;
-
     const Professor* getProfessor() const;
-
     void enrollStudent(Student* s);
-
     const std::vector<Student*>& getStudents() const;
+    int getStudentCount() const;    
 
-    int getStudentCount() const;
-    
-    ~Course() = default;
+    static int getCount();
 };
 
 #endif

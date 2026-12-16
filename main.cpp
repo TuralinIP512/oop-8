@@ -10,6 +10,7 @@
 using namespace std;
 
 int main() {
+    cout << "Профессора" << "\n";
     std::cout << Professor::getCount() << "\n";
     {
         Professor ivanov("Ivanov");
@@ -17,6 +18,15 @@ int main() {
         std::cout << Professor::getCount() << "\n";
     }
     std::cout << Professor::getCount() << "\n";
+
+    cout << "Студенты" << "\n";
+    std::cout << Student::getCount() << "\n";
+    {
+        BudgetStudent alice("Alice", 3000);
+        PaidStudent bob("Bob", 200000);
+        std::cout << Student::getCount() << "\n";
+    }
+    std::cout << Student::getCount() << "\n";
 
 
 
